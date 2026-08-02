@@ -37,6 +37,7 @@ public final class SevenTvPatch {
     private static final String GLOBAL_SET_URL = "https://7tv.io/v3/emote-sets/global";
     private static final String CHANNEL_URL = "https://7tv.io/v3/users/twitch/";
     private static final String PERSONAL_URL = "https://7tv.io/v4/gql";
+    private static final String TWITCH_EMOTE_URL_MARKER = "/emoticons/v2/";
     private static final String ID_PREFIX = "7TV-";
     private static final String ZERO_WIDTH_PREFIX = "7TV-ZW-";
     private static final Pattern TOKEN_PARTS = Pattern.compile("\\s+|\\S+");
@@ -177,10 +178,17 @@ public final class SevenTvPatch {
     }
 
     /** Replaces Twitch's CDN result while preserving its animation-setting enum. */
-    public static Object replaceEmoteUrl(Object original, String id) {
-        Emote emote = EMOTES_BY_SYNTHETIC_ID.get(id);
-        if (emote == null || original == null) return original;
+    public static Object replaceEmoteUrl(Object original) {
+        if (original == null) return null;
         try {
+            String originalUrl = (String) original.getClass().getField("a").get(original);
+            int idStart = originalUrl.indexOf(TWITCH_EMOTE_URL_MARKER);
+            if (idStart < 0) return original;
+            idStart += TWITCH_EMOTE_URL_MARKER.length();
+            int idEnd = originalUrl.indexOf('/', idStart);
+            if (idEnd < 0) return original;
+            Emote emote = EMOTES_BY_SYNTHETIC_ID.get(originalUrl.substring(idStart, idEnd));
+            if (emote == null) return original;
             Field setting = original.getClass().getField("b");
             return original.getClass().getConstructor(String.class, setting.getType())
                 .newInstance(emote.url, setting.get(original));

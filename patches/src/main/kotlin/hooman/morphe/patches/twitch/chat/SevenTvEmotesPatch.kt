@@ -56,8 +56,9 @@ val sevenTvEmotesPatch = bytecodePatch(
         urlMethod.addInstructions(
             returnIndex,
             """
-                invoke-static { v$returnRegister, p2 }, $EXTENSION->replaceEmoteUrl(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+                invoke-static { v$returnRegister }, $EXTENSION->replaceEmoteUrl(Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object v$returnRegister
+                check-cast v$returnRegister, Lsw0;
             """,
         )
 
