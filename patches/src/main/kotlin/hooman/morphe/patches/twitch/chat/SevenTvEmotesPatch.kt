@@ -91,6 +91,22 @@ val sevenTvEmotesPatch = bytecodePatch(
             "invoke-static { v$userRegister }, $EXTENSION->setCurrentUserId(I)V",
         )
 
+        val emoteCardCreate = EmoteCardCreateFingerprint.method
+        val superCreateIndex = emoteCardCreate.implementation!!.instructions.indexOfFirst {
+            it.opcode == Opcode.INVOKE_SUPER || it.opcode == Opcode.INVOKE_SUPER_RANGE
+        }
+        if (superCreateIndex < 0) throw PatchException("7TV: emote card onCreate has no super call")
+        emoteCardCreate.addInstructionsWithLabels(
+            superCreateIndex + 1,
+            """
+                invoke-static { p0 }, $EXTENSION->handleSevenTvEmoteCard(Ljava/lang/Object;)Z
+                move-result v0
+                if-eqz v0, :original
+                return-void
+            """,
+            ExternalLabel("original", emoteCardCreate.getInstruction(superCreateIndex + 1)),
+        )
+
         val bareOpen = BareAutocompleteOpenFingerprint.method
         bareOpen.addInstructionsWithLabels(
             0,

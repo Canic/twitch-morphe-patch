@@ -1,6 +1,10 @@
 package app.morphe.extension.twitch.seventv;
 
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -49,6 +53,8 @@ public final class SevenTvPatch {
     private static final Set<String> LOADING = ConcurrentHashMap.newKeySet();
     private static final Map<String, Map<String, Emote>> CHANNEL_EMOTES = new ConcurrentHashMap<>();
     private static final Map<String, Emote> EMOTES_BY_SYNTHETIC_ID = new ConcurrentHashMap<>();
+    private static final Object MISSING_AUTOCOMPLETE_VALUE = new Object();
+    private static final Map<String, Object> AUTOCOMPLETE_ORIGINALS = new HashMap<>();
 
     private static volatile Map<String, Emote> globalEmotes = Collections.emptyMap();
     private static volatile Map<String, Emote> personalEmotes = Collections.emptyMap();
@@ -316,6 +322,8 @@ public final class SevenTvPatch {
     }
 
     public static void registerAutoCompleteProvider(Object provider) {
+        Object previous = autocompleteProvider.get();
+        if (previous != provider) AUTOCOMPLETE_ORIGINALS.clear();
         autocompleteProvider = new WeakReference<>(provider);
         updateAutocomplete();
     }
@@ -346,16 +354,113 @@ public final class SevenTvPatch {
             }
             if (map == null) return;
             ClassLoader loader = provider.getClass().getClassLoader();
+            Class<?> rie = Class.forName("rie", false, loader);
+            Class<?> uie = Class.forName("uie", false, loader);
             Constructor<?> ctor = Class.forName("oie", false, loader)
-                .getConstructor(String.class, String.class);
-            for (PickerEmote item : getEmotes("")) {
-                Emote emote = findEmote(item.name);
-                if (emote == null) continue;
+                .getConstructor(String.class, String.class, rie, uie);
+            Object other = enumValue(uie, "OTHER");
+
+            // Restore native entries replaced during the previous refresh before rebuilding the 7TV set.
+            for (Map.Entry<String, Object> entry : AUTOCOMPLETE_ORIGINALS.entrySet()) {
+                if (entry.getValue() == MISSING_AUTOCOMPLETE_VALUE) map.remove(entry.getKey());
+                else map.put(entry.getKey(), entry.getValue());
+            }
+            AUTOCOMPLETE_ORIGINALS.clear();
+
+            // Populate the complete set. Twitch's filter already limits the visible dropdown to ten rows.
+            Map<String, Emote> merged = mergedEmotes();
+            for (Map.Entry<String, Emote> entry : merged.entrySet()) {
+                String name = entry.getKey();
+                Emote emote = entry.getValue();
                 String id = syntheticId(emote, false);
                 EMOTES_BY_SYNTHETIC_ID.put(id, emote);
-                map.put(item.name, ctor.newInstance(id, item.name));
+                AUTOCOMPLETE_ORIGINALS.put(name,
+                    map.containsKey(name) ? map.get(name) : MISSING_AUTOCOMPLETE_VALUE);
+                Object asset = enumValue(rie, emote.animated ? "ANIMATED" : "STATIC");
+                map.put(name, ctor.newInstance(id, name, asset, other));
             }
         } catch (Throwable ignored) {}
+    }
+
+    private static Map<String, Emote> mergedEmotes() {
+        HashMap<String, Emote> merged = new HashMap<>();
+        merged.putAll(globalEmotes);
+        merged.putAll(CHANNEL_EMOTES.getOrDefault(currentChannelId, Collections.emptyMap()));
+        merged.putAll(personalEmotes);
+        return merged;
+    }
+
+    /** Replaces Twitch's failing GraphQL emote card for synthetic 7TV IDs with local information. */
+    public static boolean handleSevenTvEmoteCard(Object fragment) {
+        try {
+            Bundle arguments = (Bundle) fragment.getClass().getMethod("getArguments").invoke(fragment);
+            String syntheticId = arguments == null ? null : arguments.getString("emoteId");
+            if (!isSevenTvId(syntheticId)) return false;
+
+            Emote emote = EMOTES_BY_SYNTHETIC_ID.get(syntheticId);
+            String rawId = rawSevenTvId(syntheticId);
+            String title = emote == null ? "7TV Emote" : nameOf(emote);
+            StringBuilder message = new StringBuilder("7TV Emote");
+            if (emote != null) {
+                message.append("\nBereich: ").append(scopeOf(emote));
+                message.append("\nTyp: ").append(emote.animated ? "Animiert" : "Statisch");
+                if (emote.zeroWidth) message.append(" · Zero-Width");
+            }
+
+            Context context = (Context) fragment.getClass().getMethod("requireContext").invoke(fragment);
+            try {
+                fragment.getClass().getMethod("dismissAllowingStateLoss").invoke(fragment);
+            } catch (Throwable ignored) {}
+
+            AlertDialog.Builder dialog = new AlertDialog.Builder(context)
+                .setTitle(title)
+                .setMessage(message.toString())
+                .setPositiveButton("OK", null);
+            if (!rawId.isEmpty()) {
+                dialog.setNeutralButton("Auf 7TV öffnen", (ignored, which) -> {
+                    try {
+                        context.startActivity(new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://7tv.app/emotes/" + rawId)));
+                    } catch (Throwable ignoredFailure) {}
+                });
+            }
+            dialog.show();
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static boolean isSevenTvId(String id) {
+        return id != null && (id.startsWith(ID_PREFIX) || id.startsWith(ZERO_WIDTH_PREFIX));
+    }
+
+    private static String rawSevenTvId(String id) {
+        if (id == null) return "";
+        if (id.startsWith(ZERO_WIDTH_PREFIX)) return id.substring(ZERO_WIDTH_PREFIX.length());
+        if (id.startsWith(ID_PREFIX)) return id.substring(ID_PREFIX.length());
+        return "";
+    }
+
+    private static String scopeOf(Emote emote) {
+        if (personalEmotes.containsValue(emote)) return "Persönlich";
+        if (CHANNEL_EMOTES.getOrDefault(currentChannelId, Collections.emptyMap()).containsValue(emote)) return "Kanal";
+        if (globalEmotes.containsValue(emote)) return "Global";
+        return "7TV";
+    }
+
+    private static String nameOf(Emote emote) {
+        for (Map.Entry<String, Emote> entry : personalEmotes.entrySet()) {
+            if (entry.getValue() == emote) return entry.getKey();
+        }
+        for (Map.Entry<String, Emote> entry : CHANNEL_EMOTES
+            .getOrDefault(currentChannelId, Collections.emptyMap()).entrySet()) {
+            if (entry.getValue() == emote) return entry.getKey();
+        }
+        for (Map.Entry<String, Emote> entry : globalEmotes.entrySet()) {
+            if (entry.getValue() == emote) return entry.getKey();
+        }
+        return "7TV Emote";
     }
 
     private static void refreshConsumers() {

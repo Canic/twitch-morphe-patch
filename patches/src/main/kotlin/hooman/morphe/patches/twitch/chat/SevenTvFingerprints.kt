@@ -66,6 +66,17 @@ object CurrentUserIdFingerprint : Fingerprint(
     custom = { _, classDef -> classDef.type == "Ljd10;" },
 )
 
+object EmoteCardCreateFingerprint : Fingerprint(
+    strings = listOf("emoteId", "parcelableEmoteCardTrackingMetadata", "parcelableChatModeMetadata"),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    custom = { _, classDef ->
+        classDef.type == "Ltv/twitch/android/shared/chat/emotecard/EmoteCardDialogFragment;"
+    },
+)
+
 object BareAutocompleteOpenFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     name = "K",
