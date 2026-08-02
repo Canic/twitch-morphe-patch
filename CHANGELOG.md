@@ -1,3 +1,9 @@
+## [1.44.1](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.0...v1.44.1) (2026-08-02)
+
+### 🐛 Bug Fixes
+
+* **twitch:** prevent 7TV verifier crash ([fae4766](https://github.com/Canic/twitch-morphe-patch/commit/fae4766606aedc2dd74ec7f67642db1fe1667455))
+
 ## [1.44.0](https://github.com/Canic/twitch-morphe-patch/compare/v1.43.4...v1.44.0) (2026-08-02)
 
 ### ✨ New Features

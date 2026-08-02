@@ -15,7 +15,7 @@ Please use this repository's [issues](https://github.com/Canic/twitch-morphe-pat
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.44.0](https://github.com/Canic/twitch-morphe-patch/releases/tag/v1.44.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.44.1](https://github.com/Canic/twitch-morphe-patch/releases/tag/v1.44.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
 <summary>📦 Twitch&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-08-02T09:27:31",
-  "description": "## [1.44.0](https://github.com/Canic/twitch-morphe-patch/compare/v1.43.4...v1.44.0) (2026-08-02)\n\n### ✨ New Features\n\n* **twitch:** publish Twitch 30.5 patch bundle ([b32160f](https://github.com/Canic/twitch-morphe-patch/commit/b32160f42b38cc09711c2076d80f897e00dd92dd))",
-  "download_url": "https://github.com/Canic/twitch-morphe-patch/releases/download/v1.44.0/patches-1.44.0.mpp",
+  "created_at": "2026-08-02T09:56:09",
+  "description": "## [1.44.1](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.0...v1.44.1) (2026-08-02)\n\n### 🐛 Bug Fixes\n\n* **twitch:** prevent 7TV verifier crash ([fae4766](https://github.com/Canic/twitch-morphe-patch/commit/fae4766606aedc2dd74ec7f67642db1fe1667455))",
+  "download_url": "https://github.com/Canic/twitch-morphe-patch/releases/download/v1.44.1/patches-1.44.1.mpp",
   "signature_download_url": "",
-  "version": "1.44.0"
+  "version": "1.44.1"
 }
