@@ -1,3 +1,9 @@
+## [1.44.3](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.2...v1.44.3) (2026-08-02)
+
+### 🐛 Bug Fixes
+
+* **twitch:** repair 7TV autocomplete and emote cards ([f983c50](https://github.com/Canic/twitch-morphe-patch/commit/f983c50bf07033624db78a44dc345d3eb4651da3))
+
 ## [1.44.2](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.1...v1.44.2) (2026-08-02)
 
 ### 🐛 Bug Fixes
