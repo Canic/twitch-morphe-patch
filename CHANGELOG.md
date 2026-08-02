@@ -1,3 +1,9 @@
+## [1.44.0](https://github.com/Canic/twitch-morphe-patch/compare/v1.43.4...v1.44.0) (2026-08-02)
+
+### ✨ New Features
+
+* **twitch:** publish Twitch 30.5 patch bundle ([b32160f](https://github.com/Canic/twitch-morphe-patch/commit/b32160f42b38cc09711c2076d80f897e00dd92dd))
+
 ## [1.43.4](https://github.com/arandomhooman/hoomans-morphe-patches/compare/v1.43.3...v1.43.4) (2026-07-22)
 
 ### 🐛 Bug Fixes

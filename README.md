@@ -15,7 +15,7 @@ Please use this repository's [issues](https://github.com/Canic/twitch-morphe-pat
 ## 🩹 Patches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.43.4](https://github.com/Canic/twitch-morphe-patch/releases/tag/v1.43.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.44.0](https://github.com/Canic/twitch-morphe-patch/releases/tag/v1.44.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
 <summary>📦 Twitch&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -27,7 +27,7 @@ Please use this repository's [issues](https://github.com/Canic/twitch-morphe-pat
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [7TV emotes](#7tv-emotes) | Adds global, channel and personal 7TV emotes to chat, Twitch's native picker and autocomplete, including zero-width overlays. Compatible with Twitch 30.5.0. |  |
+| [7TV emotes](#7tv-emotes) | Adds global, channel and personal 7TV emotes to chat, Twitch's picker and autocomplete, including zero-width overlays. |  |
 | [Auto claim channel points](#auto-claim-channel-points) | Claims the channel points bonus chest for you automatically. Whenever Twitch makes a bonus available, the claim fires on its own so you don't have to tap the chest. |  |
 | [Hide display ads](#hide-display-ads) | Hides the banner, overlay, and in-feed display ads Twitch shows around the app. This doesn't touch the video ads in the stream itself. |  |
 | [Show deleted messages](#show-deleted-messages) | Keeps deleted or moderated chat messages readable instead of replacing them with "<message deleted>". The message turns into a tappable spoiler: tap it to reveal the original text. Normally only moderators can do this; the patch grants that access to everyone. |  |
