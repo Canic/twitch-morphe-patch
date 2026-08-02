@@ -38,7 +38,7 @@ val showStreamLatencyPatch = bytecodePatch(
         viewConstructor.addInstructions(
             viewConstructor.implementation!!.instructions.lastIndex,
             """
-                move-object/from16 v0, p2
+                iget-object v0, p0, Ltv/twitch/android/core/mvp/viewdelegate/BaseViewDelegate;->b:Landroid/view/View;
                 invoke-static { v0 }, $EXTENSION->attachBadge(Ljava/lang/Object;)V
             """,
         )
