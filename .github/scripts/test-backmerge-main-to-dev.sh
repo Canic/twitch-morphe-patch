@@ -8,6 +8,7 @@ readonly remote="$fixture_root/remote.git"
 readonly seed="$fixture_root/seed"
 readonly worker="$fixture_root/worker"
 readonly dirty_worker="$fixture_root/dirty-worker"
+readonly no_dev_worker="$fixture_root/no-dev-worker"
 readonly -a generated_files=(
   "CHANGELOG.md"
   "README.md"
@@ -74,3 +75,12 @@ if (
   exit 1
 fi
 grep -q "unexpected source edit" "$dirty_worker/source.txt"
+
+git -C "$seed" push --quiet origin --delete dev
+git clone --quiet --branch main "$remote" "$no_dev_worker"
+no_dev_output="$({
+  cd "$no_dev_worker"
+  BACKMERGE_REMOTE=origin bash "$backmerge_script"
+} 2>&1)"
+grep -q "Remote branch dev does not exist; skipping back-merge." <<< "$no_dev_output"
+test "$(git -C "$no_dev_worker" branch --show-current)" = "main"
