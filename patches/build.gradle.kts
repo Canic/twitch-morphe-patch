@@ -1,13 +1,13 @@
-group = "io.github.arandomhooman"
+group = "io.github.canic"
 
 patches {
     about {
-        name = "Hooman's Morphe Patches"
-        description = "Personal Morphe patches for paid Android apps."
-        source = "git@github.com:arandomhooman/hoomans-morphe-patches.git"
-        author = "arandomhooman"
+        name = "Canic's Twitch Morphe Patches"
+        description = "Morphe patches for Twitch, based on Hooman's Morphe Patches."
+        source = "git@github.com:Canic/twitch-morphe-patch.git"
+        author = "Canic"
         contact = "na"
-        website = "https://github.com/arandomhooman/hoomans-morphe-patches"
+        website = "https://github.com/Canic/twitch-morphe-patch"
         license = "GPLv3"
     }
 }
