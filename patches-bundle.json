@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-08-02T09:56:09",
-  "description": "## [1.44.1](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.0...v1.44.1) (2026-08-02)\n\n### 🐛 Bug Fixes\n\n* **twitch:** prevent 7TV verifier crash ([fae4766](https://github.com/Canic/twitch-morphe-patch/commit/fae4766606aedc2dd74ec7f67642db1fe1667455))",
-  "download_url": "https://github.com/Canic/twitch-morphe-patch/releases/download/v1.44.1/patches-1.44.1.mpp",
+  "created_at": "2026-08-02T10:14:08",
+  "description": "## [1.44.2](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.1...v1.44.2) (2026-08-02)\n\n### 🐛 Bug Fixes\n\n* **twitch:** show latency beside player stats ([ac21a25](https://github.com/Canic/twitch-morphe-patch/commit/ac21a25da6b21c3695f9652dbedaf0eb2c5e3fe4))",
+  "download_url": "https://github.com/Canic/twitch-morphe-patch/releases/download/v1.44.2/patches-1.44.2.mpp",
   "signature_download_url": "",
-  "version": "1.44.1"
+  "version": "1.44.2"
 }

@@ -1,3 +1,9 @@
+## [1.44.2](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.1...v1.44.2) (2026-08-02)
+
+### 🐛 Bug Fixes
+
+* **twitch:** show latency beside player stats ([ac21a25](https://github.com/Canic/twitch-morphe-patch/commit/ac21a25da6b21c3695f9652dbedaf0eb2c5e3fe4))
+
 ## [1.44.1](https://github.com/Canic/twitch-morphe-patch/compare/v1.44.0...v1.44.1) (2026-08-02)
 
 ### 🐛 Bug Fixes
